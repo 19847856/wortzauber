@@ -1,0 +1,1 @@
+{"name": "Wortzauber", "short_name": "Wortzauber", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#f6eaff", "theme_color": "#a78bfa", "icons": [{"src": "./icon.png", "sizes": "any", "type": "image/png", "purpose": "any"}]}
