@@ -41,5 +41,72 @@ $('themeCards').onclick=()=>startTheme('cards');$('themeQuiz').onclick=()=>start
 $('createTheme').onclick=()=>{const n=$('customTheme').value.trim();if(!n){$('themeAdminStatus').textContent='Bitte einen Namen eingeben.';return}if(themeNames().includes(n)){$('themeAdminStatus').textContent='Dieses Thema gibt es bereits.';return}d.customThemes.push(n);d.themeEnabled[n]=true;saveData();renderThemes();$('customTheme').value='';$('themeAdminStatus').textContent='✅ Thema angelegt.'};
 $('saveThemeWord').onclick=()=>{const n=$('themeForWord').value,a=$('themeEnglish').value.trim(),b=$('themeGerman').value.trim();if(!n||!a||!b){$('themeAdminStatus').textContent='Bitte Thema und beide Wörter angeben.';return}(d.themeWords[n]||(d.themeWords[n]=[])).push([a,b]);saveData();renderThemes();$('themeEnglish').value=$('themeGerman').value='';$('themeAdminStatus').textContent='✅ Vokabel hinzugefügt.'};
 // Bewahre den Lernstand von Themenwelten getrennt vom Schulvokabelbestand auf.
-renderThemes();
+Object.assign(BASE_THEMES, {
+  '🛁 Badezimmer': [
+    ['bath', 'Badewanne'],
+    ['shower', 'Dusche'],
+    ['toilet', 'Toilette'],
+    ['sink', 'Waschbecken'],
+    ['mirror', 'Spiegel'],
+    ['towel', 'Handtuch'],
+    ['soap', 'Seife'],
+    ['toothbrush', 'Zahnbürste'],
+    ['toothpaste', 'Zahnpasta'],
+    ['water', 'Wasser']
+  ],
+
+  '🍳 Küche': [
+    ['kitchen', 'Küche'],
+    ['fridge', 'Kühlschrank'],
+    ['oven', 'Backofen'],
+    ['plate', 'Teller'],
+    ['cup', 'Tasse'],
+    ['spoon', 'Löffel'],
+    ['fork', 'Gabel'],
+    ['knife', 'Messer'],
+    ['pot', 'Topf'],
+    ['glass', 'Glas']
+  ],
+
+  '🛋️ Wohnzimmer': [
+    ['living room', 'Wohnzimmer'],
+    ['sofa', 'Sofa'],
+    ['television', 'Fernseher'],
+    ['lamp', 'Lampe'],
+    ['table', 'Tisch'],
+    ['chair', 'Stuhl'],
+    ['carpet', 'Teppich'],
+    ['window', 'Fenster'],
+    ['door', 'Tür'],
+    ['picture', 'Bild']
+  ],
+
+  '🛏️ Schlafzimmer': [
+    ['bedroom', 'Schlafzimmer'],
+    ['bed', 'Bett'],
+    ['pillow', 'Kissen'],
+    ['blanket', 'Decke'],
+    ['wardrobe', 'Kleiderschrank'],
+    ['bedside table', 'Nachttisch'],
+    ['alarm clock', 'Wecker'],
+    ['curtain', 'Vorhang'],
+    ['pyjamas', 'Schlafanzug'],
+    ['slippers', 'Hausschuhe']
+  ],
+
+  '🌷 Garten': [
+    ['garden', 'Garten'],
+    ['flower', 'Blume'],
+    ['tree', 'Baum'],
+    ['grass', 'Gras'],
+    ['leaf', 'Blatt'],
+    ['bush', 'Busch'],
+    ['watering can', 'Gießkanne'],
+    ['fence', 'Zaun'],
+    ['butterfly', 'Schmetterling'],
+    ['bee', 'Biene']
+  ]
+});
+
+  renderThemes();  
 </script></body></html>
